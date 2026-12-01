@@ -1,0 +1,59 @@
+/* Movimiento de la landing. Todo se desactiva con "reducir movimiento" del sistema. */
+
+/* Evita barra horizontal mientras algo entra desde el costado. */
+html{overflow-x:clip}
+@supports not (overflow:clip){html{overflow-x:hidden}}
+
+/* ---- Aparición al hacer scroll ----
+   Usa la propiedad `translate` para no pisar los `transform` de los estados hover. */
+.js-anim .reveal{opacity:0;translate:0 28px;transition:opacity .7s var(--ease),translate .7s var(--ease);transition-delay:var(--d,0ms)}
+.js-anim .reveal--left{translate:-32px 0}
+.js-anim .reveal--right{translate:32px 0}
+.js-anim .reveal--zoom{translate:0 0;scale:.94;transition-property:opacity,translate,scale}
+.js-anim .reveal.is-in{opacity:1;translate:0 0;scale:1}
+/* En pantallas angostas todo entra desde abajo: lo que entra de costado se sale del ancho. */
+@media (max-width:900px){.js-anim .reveal--left,.js-anim .reveal--right{translate:0 28px}.js-anim .reveal--left.is-in,.js-anim .reveal--right.is-in{translate:0 0}}
+
+/* ---- Primera pantalla y hero ---- */
+.chooser{background:linear-gradient(120deg,var(--primary-soft),var(--bg) 55%,var(--primary-soft));background-size:220% 220%;animation:chooser-bg 16s ease-in-out infinite alternate}
+@keyframes chooser-bg{from{background-position:0% 50%}to{background-position:100% 50%}}
+.hero-photo .eno-ph{animation:ken-burns 18s ease-in-out infinite alternate;transform-origin:60% 40%}
+@keyframes ken-burns{from{transform:scale(1)}to{transform:scale(1.08)}}
+.hero-photo{overflow:hidden}
+.phone{animation:phone-float 6s ease-in-out infinite}
+@keyframes phone-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* ---- Barras de progreso ---- */
+.js-anim .bar>div{transition:width 1.4s var(--ease)}
+
+/* ---- Gráfico de comunidades ---- */
+.rings .pt{animation:pt-pulse 2.8s ease-in-out infinite;animation-delay:var(--pd,0s)}
+@keyframes pt-pulse{0%,100%{transform:scale(1);background:var(--primary-soft)}50%{transform:scale(1.35);background:var(--tinta-300)}}
+.rings line{animation:dash-march 1.6s linear infinite}
+@keyframes dash-march{to{stroke-dashoffset:-22}}
+.rings .eno-avatar--ring{animation:ring-glow 3.2s ease-in-out infinite}
+@keyframes ring-glow{0%,100%{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--primary)}50%{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--primary),0 0 0 12px rgba(20,53,104,.12)}}
+
+/* ---- Hover: tarjetas que se levantan ---- */
+.card,.eno-card,.member,.persona__opt,.audience__item,.preventa-faq__q{transition:transform var(--dur-base) var(--ease),box-shadow var(--dur-base) var(--ease),border-color var(--dur-fast) var(--ease),background var(--dur-fast) var(--ease)}
+@media (hover:hover){
+  .sell .eno-card:hover,.sell>.card:hover,.start:hover,.member:hover,.persona__opt:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+  .eno-btn:hover .icon-arrow-right{transform:translateX(4px)}
+  .faq summary:hover i{transform:rotate(90deg)}
+}
+.eno-btn .icon-arrow-right,.faq summary i{transition:transform var(--dur-base) var(--ease)}
+.eno-ph.has-img{transition:transform .6s var(--ease)}
+@media (hover:hover){.sell .eno-card:hover .eno-ph.has-img{transform:scale(1.04)}}
+.eno-exp__media,.sell .eno-card>div[style*="position:relative"]{overflow:hidden}
+
+/* ---- Encabezado con sombra al bajar ---- */
+.site-header{transition:box-shadow var(--dur-base) var(--ease)}
+.site-header.is-scrolled{box-shadow:var(--shadow-md)}
+
+/* ---- Movimiento reducido ---- */
+@media (prefers-reduced-motion:reduce){
+  .js-anim .reveal{opacity:1;translate:0 0;scale:1;transition:none}
+  .chooser,.hero-photo .eno-ph,.phone,.rings .pt,.rings line,.rings .eno-avatar--ring{animation:none}
+  .js-anim .bar>div{transition:none}
+  .card,.eno-card,.member,.persona__opt,.eno-ph.has-img{transition:none}
+}
