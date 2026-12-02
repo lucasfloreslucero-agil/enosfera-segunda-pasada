@@ -191,7 +191,7 @@
       recorrido: (typeof persona !== 'undefined' && persona && RECORRIDO[persona]) || 'Versión general',
       origen: ORIGEN,
       acepta: form.acepta.checked,
-      landing: 'vista previa (segunda pasada)',
+      landing: 'vista previa (textos preventa)',
       sitio: form.sitio.value
     };
   }

@@ -328,3 +328,6 @@ ol.start-grid{margin-bottom:0}
 .footer-mail{margin-top:10px;display:inline-flex;align-items:center;gap:6px;min-height:32px;font:500 14px/20px var(--font-body);color:var(--text-secondary);text-decoration:none}
 .footer-mail:hover{color:var(--primary)}
 .footer-mail i{font-size:16px}
+/* Áreas de toque de 44 px para los enlaces de texto */
+.link-btn,a.tap{min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.site-header__logo,.footer-mail{min-height:44px;display:inline-flex;align-items:center}
